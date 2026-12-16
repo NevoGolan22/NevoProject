@@ -165,6 +165,12 @@ namespace ReminderAI.ViewModels
                 MessageText = MessagesHelper.SIGNINSUCCESSMESSAGE;
                 MessageColor = Colors.Green;
                 //Show a success message or navigate to the next page
+                //await _navigation.PushAsync(new MainPage());
+
+                if (Application.Current?.Windows.Count > 0)
+                {
+                    Application.Current.Windows[0].Page = new AppShell();
+                }
             }
             else
             {
