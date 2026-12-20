@@ -6,7 +6,7 @@
 
     <VerticalStackLayout>
         <Label
-            Text="Welcome to ReminderAI!"
+            Text="Welcome to NevoProject!"
             Style="{StaticResource Headline}"
             SemanticProperties.HeadingLevel="Level1"/>
     </VerticalStackLayout>

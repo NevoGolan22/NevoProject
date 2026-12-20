@@ -140,7 +140,7 @@ namespace ReminderAI.ViewModels
 
             if (_isDebugMode)
             {
-                UserName = "yonatan";
+                UserName = "Nevo";
                 UserPassword = "password123";
             }             
         }
