@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="NevoProject.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:NevoProject"
+    Title="NevoProject">
+
+    <!--<ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />-->
+    
+    <FlyoutItem Title="Home" Icon="home.png">
+        <ShellContent
+            Title="Home"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage"/>
+    </FlyoutItem>
+    <FlyoutItem Title="Recording histroy" Icon="radio.png">
+        <ShellContent
+            Title="Recording histroy"
+            ContentTemplate="{DataTemplate local:FirstPage}"
+            Route="FirstPage"/>
+    </FlyoutItem>
+    <FlyoutItem Title="Menu" Icon="menu.png">
+        <ShellContent
+            Title ="Menu"
+            ContentTemplate="{DataTemplate local:SecondPage}"
+            Route="SecondPage"/>
+    </FlyoutItem>
+</Shell>
