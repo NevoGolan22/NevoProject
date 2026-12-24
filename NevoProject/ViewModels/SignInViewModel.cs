@@ -169,7 +169,8 @@ namespace NevoProject.ViewModels
 
                 if (Application.Current?.Windows.Count > 0)
                 {
-                    Application.Current.Windows[0].Page = new AppShell();
+                    var shell = new AppShell();
+                    Application.Current.Windows[0].Page = shell;
                 }
             }
             else
