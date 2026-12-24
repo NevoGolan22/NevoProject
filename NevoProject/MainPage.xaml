@@ -9,5 +9,9 @@
             Text="Welcome to NevoProject!"
             Style="{StaticResource Headline}"
             SemanticProperties.HeadingLevel="Level1"/>
+        <Button
+            Text="יציאה"
+            HorizontalOptions="Center"
+            Clicked="OnSignOutClicked"/>
     </VerticalStackLayout>
 </ContentPage>
