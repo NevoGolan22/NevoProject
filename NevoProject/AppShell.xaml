@@ -11,25 +11,53 @@
         ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />-->
     
-    <FlyoutItem Title="Home" Icon="home.png">
+    <FlyoutItem Title="Home">
+        <FlyoutItem.Icon>
+            <FontImageSource
+                FontFamily="MyMaterialIcons"
+                Glyph="&#xe88a;"
+                Size="24"
+                Color="Black"/>
+        </FlyoutItem.Icon>
         <ShellContent
             Title="Home"
             ContentTemplate="{DataTemplate local:MainPage}"
             Route="MainPage"/>
     </FlyoutItem>
-    <FlyoutItem Title="Page 1" Icon="radio.png">
+    <FlyoutItem Title="Page 1">
+        <FlyoutItem.Icon>
+            <FontImageSource
+                FontFamily="MyMaterialIcons"
+                Glyph="&#xe03e;"
+                Size="24"
+                Color="Black"/>
+        </FlyoutItem.Icon>
         <ShellContent
             Title="Page 1"
             ContentTemplate="{DataTemplate local:FirstPage}"
             Route="FirstPage"/>
     </FlyoutItem>
-    <FlyoutItem Title="Page 2" Icon="menu.png">
+    <FlyoutItem Title="Page 2">
+        <FlyoutItem.Icon>
+            <FontImageSource
+                FontFamily="MyMaterialIcons"
+                Glyph="&#xe5d2;"
+                Size="24"
+                Color="Black"/>
+        </FlyoutItem.Icon>
         <ShellContent
             Title="Page 2"
             ContentTemplate="{DataTemplate local:SecondPage}"
             Route="SecondPage"/>
     </FlyoutItem>
     <FlyoutItem Title="Page 3">
+        <FlyoutItem.Icon>
+            <FontImageSource
+                FontFamily="MyMaterialIcons"
+                Glyph="&#xe838;"
+                Size="24"
+                Color="Black"/>
+        </FlyoutItem.Icon>
         <ShellContent
             Title="Page 3"
             ContentTemplate="{DataTemplate local:ThirdPage}"
