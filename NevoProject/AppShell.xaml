@@ -29,7 +29,7 @@
             ContentTemplate="{DataTemplate local:SecondPage}"
             Route="SecondPage"/>
     </FlyoutItem>
-    <FlyoutItem Title="Page 3" Icon="radio.png">
+    <FlyoutItem Title="Page 3">
         <ShellContent
             Title="Page 3"
             ContentTemplate="{DataTemplate local:ThirdPage}"
