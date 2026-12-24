@@ -5,7 +5,22 @@
         public MainPage()
         {
             InitializeComponent();
-        }      
+        }
+
+        private async void OnPage1Clicked(object? sender, EventArgs e)
+        {
+            await Shell.Current.GoToAsync("//FirstPage");
+        }
+
+        private async void OnPage2Clicked(object? sender, EventArgs e)
+        {
+            await Shell.Current.GoToAsync("//SecondPage");
+        }
+
+        private async void OnPage3Clicked(object? sender, EventArgs e)
+        {
+            await Shell.Current.GoToAsync("//ThirdPage");
+        }
 
         private void OnSignOutClicked(object? sender, EventArgs e)
         {

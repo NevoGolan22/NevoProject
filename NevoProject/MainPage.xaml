@@ -4,11 +4,26 @@
              x:Class="NevoProject.MainPage">
 
 
-    <VerticalStackLayout>
+    <VerticalStackLayout Spacing="15" Padding="30">
         <Label
             Text="Welcome to NevoProject!"
             Style="{StaticResource Headline}"
             SemanticProperties.HeadingLevel="Level1"/>
+        <Button
+            Text="&#xe03e;  Page 1"
+            FontFamily="MyMaterialIcons"
+            HorizontalOptions="Fill"
+            Clicked="OnPage1Clicked"/>
+        <Button
+            Text="&#xe5d2;  Page 2"
+            FontFamily="MyMaterialIcons"
+            HorizontalOptions="Fill"
+            Clicked="OnPage2Clicked"/>
+        <Button
+            Text="&#xe838;  Page 3"
+            FontFamily="MyMaterialIcons"
+            HorizontalOptions="Fill"
+            Clicked="OnPage3Clicked"/>
         <Button
             Text="יציאה"
             HorizontalOptions="Center"
