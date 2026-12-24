@@ -17,16 +17,22 @@
             ContentTemplate="{DataTemplate local:MainPage}"
             Route="MainPage"/>
     </FlyoutItem>
-    <FlyoutItem Title="Recording histroy" Icon="radio.png">
+    <FlyoutItem Title="Page 1" Icon="radio.png">
         <ShellContent
-            Title="Recording histroy"
+            Title="Page 1"
             ContentTemplate="{DataTemplate local:FirstPage}"
             Route="FirstPage"/>
     </FlyoutItem>
-    <FlyoutItem Title="Menu" Icon="menu.png">
+    <FlyoutItem Title="Page 2" Icon="menu.png">
         <ShellContent
-            Title ="Menu"
+            Title="Page 2"
             ContentTemplate="{DataTemplate local:SecondPage}"
             Route="SecondPage"/>
+    </FlyoutItem>
+    <FlyoutItem Title="Page 3" Icon="radio.png">
+        <ShellContent
+            Title="Page 3"
+            ContentTemplate="{DataTemplate local:ThirdPage}"
+            Route="ThirdPage"/>
     </FlyoutItem>
 </Shell>
