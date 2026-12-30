@@ -43,6 +43,16 @@
                 IsVisible="{Binding IsAdmin}"
                 Text="{Binding AdminIcon}"
                 TextColor="Black" />
+            <!--  Logout Option  -->
+            <Button
+                Margin="5"
+                BackgroundColor="Wheat"
+                Command="{Binding LogoutCommand}"
+                FontFamily="MyMaterialIcons"
+                FontSize="24"
+                HorizontalOptions="Start"
+                Text="{Binding ExitIcon}"
+                TextColor="Black" />
         </HorizontalStackLayout>
     </Shell.TitleView>
 
