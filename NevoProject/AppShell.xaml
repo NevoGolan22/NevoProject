@@ -43,16 +43,6 @@
                 IsVisible="{Binding IsAdmin}"
                 Text="{Binding AdminIcon}"
                 TextColor="Black" />
-            <!--  Logout Option  -->
-            <Button
-                Margin="5"
-                BackgroundColor="Wheat"
-                Command="{Binding LogoutCommand}"
-                FontFamily="MyMaterialIcons"
-                FontSize="24"
-                HorizontalOptions="Start"
-                Text="{Binding ExitIcon}"
-                TextColor="Black" />
         </HorizontalStackLayout>
     </Shell.TitleView>
 
@@ -68,44 +58,5 @@
             Title="Home"
             ContentTemplate="{DataTemplate views:MainPage}"
             Route="MainPage"/>
-    </FlyoutItem>
-    <FlyoutItem Title="Page 1">
-        <FlyoutItem.Icon>
-            <FontImageSource
-                FontFamily="MyMaterialIcons"
-                Glyph="&#xe03e;"
-                Size="24"
-                Color="Black"/>
-        </FlyoutItem.Icon>
-        <ShellContent
-            Title="Page 1"
-            ContentTemplate="{DataTemplate local:FirstPage}"
-            Route="FirstPage"/>
-    </FlyoutItem>
-    <FlyoutItem Title="Page 2">
-        <FlyoutItem.Icon>
-            <FontImageSource
-                FontFamily="MyMaterialIcons"
-                Glyph="&#xe5d2;"
-                Size="24"
-                Color="Black"/>
-        </FlyoutItem.Icon>
-        <ShellContent
-            Title="Page 2"
-            ContentTemplate="{DataTemplate local:SecondPage}"
-            Route="SecondPage"/>
-    </FlyoutItem>
-    <FlyoutItem Title="Page 3">
-        <FlyoutItem.Icon>
-            <FontImageSource
-                FontFamily="MyMaterialIcons"
-                Glyph="&#xe838;"
-                Size="24"
-                Color="Black"/>
-        </FlyoutItem.Icon>
-        <ShellContent
-            Title="Page 3"
-            ContentTemplate="{DataTemplate local:ThirdPage}"
-            Route="ThirdPage"/>
     </FlyoutItem>
 </Shell>
