@@ -94,11 +94,11 @@
 
         <Label
             x:Name="errorLbl"
-            FontSize="45"
+            FontSize="18"
             HorizontalTextAlignment="Center"
-            IsVisible="False"
-            Text="שגיאה"
-            TextColor="Red" />
+            IsVisible="{Binding IsMessageLableVisible}"
+            Text="{Binding MessageText}"
+            TextColor="{Binding MessageColor}" />
     </VerticalStackLayout>
 
 

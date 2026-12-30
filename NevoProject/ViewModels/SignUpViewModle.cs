@@ -1,8 +1,8 @@
-﻿using CommunityToolkit.Maui.Alerts;
-using CommunityToolkit.Maui.Core;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using NevoProject.Helpers;
+using NevoProject.Models;
+using NevoProject.Services;
 using System.Windows.Input;
 
 namespace NevoProject.ViewModels
@@ -17,6 +17,7 @@ namespace NevoProject.ViewModels
         private bool _entryAsPassword;
         private string? _passwordIconCode;
         private INavigation _navigation;
+        private DBMokup? _db;
 
         public ICommand ShowPasswordCommand { get; }
         public ICommand SignUpCommand { get; }
@@ -24,10 +25,20 @@ namespace NevoProject.ViewModels
         public SignUpViewModel(INavigation navigation)
         {
             _navigation = navigation;
+            _db = new DBMokup();
             EntryAsPassword = true;
             PasswordIconCode = FontHelper.CLOSED_EYE_ICON;
             ShowPasswordCommand = new Command(TogglePasswordButton);
             SignUpCommand = new Command(SignUp, Validate);
+
+            if ((App.Current as App)?.IsDebugMode == true)
+            {
+                FirstName = "Amigo";
+                LastName = "Cartel";
+                UserEmail = "amigo.cartel@example.com";
+                UserPassword = "123456";
+                UserMobile = "0527766545";
+            }
         }
 
         private void TogglePasswordButton()
@@ -36,12 +47,22 @@ namespace NevoProject.ViewModels
             EntryAsPassword = !EntryAsPassword;
         }
 
-        private async void SignUp()
+        private void SignUp()
         {
-            // Register user into DB
-            // Save User to Current User
-            // Go to Main Page
-            await Toast.Make("SignUp new user", ToastDuration.Short, 14).Show();
+            var _user = new AppUser
+            {
+                FirstName = this.FirstName,
+                LastName = this.LastName,
+                UserEmail = this.UserEmail,
+                UserPassword = this.UserPassword,
+                UserMobile = this.UserMobile
+            };
+            //Insert the new user into the database
+            _db!.Insert(_user);
+            //Update the CurrentUser in the App class with the newly created user
+            (App.Current as App)!.CurrentUser = _user;
+            //Go to main page after successful registration
+            Application.Current!.Windows[0].Page = new AppShell();
         }
 
         private bool Validate()
@@ -50,7 +71,7 @@ namespace NevoProject.ViewModels
             var lnameOK = !string.IsNullOrEmpty(LastName);
             var emailOK = !string.IsNullOrEmpty(UserEmail);
             var passOK = !string.IsNullOrEmpty(UserPassword) && UserPassword.Length > 5;
-            var mobileOK = !string.IsNullOrEmpty(Mobile) && Mobile.Length == 10;
+            var mobileOK = !string.IsNullOrEmpty(UserMobile) && UserMobile.Length == 10;
 
             return fnameOK && lnameOK && emailOK && passOK && mobileOK;
         }
@@ -118,7 +139,7 @@ namespace NevoProject.ViewModels
             }
         }
 
-        public string? Mobile
+        public string? UserMobile
         {
             get => _mobile;
             set
