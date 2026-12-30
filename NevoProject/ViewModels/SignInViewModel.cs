@@ -17,7 +17,6 @@ namespace NevoProject.ViewModels
         private bool _entryAsPassword;
         private string _userName;
         private string _password;
-        private bool _isDebugMode = true; // Set this to false in production
         private bool _isMessageLableVisible;
         private string _messageText;
         private Color _messageColor;
@@ -133,15 +132,15 @@ namespace NevoProject.ViewModels
             //});
             SignInCommand = new Command(OnSignInButtonClicked, CanSignIn);
 
-            TogglePasswordButtonText = FontHelper.OPEN_EYE_ICON;
+            TogglePasswordButtonText = FontHelper.CLOSED_EYE_ICON;
             EntryAsPassword = true; // Set the initial state of the Entry as password
             _dBMokup = new DBMokup();
             _navigation = navigation;
 
-            if (_isDebugMode)
+            if ((App.Current as App)?.IsDebugMode == true)
             {
-                UserName = "Nevo";
-                UserPassword = "password123";
+                UserName = "admin@mail.com";
+                UserPassword = "123456";
             }             
         }
 
@@ -164,14 +163,10 @@ namespace NevoProject.ViewModels
             {
                 MessageText = MessagesHelper.SIGNINSUCCESSMESSAGE;
                 MessageColor = Colors.Green;
-                //Show a success message or navigate to the next page
-                //await _navigation.PushAsync(new MainPage());
-
-                if (Application.Current?.Windows.Count > 0)
-                {
-                    var shell = new AppShell();
-                    Application.Current.Windows[0].Page = shell;
-                }
+                //Update CurrentUser in the App class
+                (App.Current as App)!.CurrentUser = _dBMokup.GetUser(UserName);
+                //Move to MainPage
+                Application.Current!.Windows[0].Page = new AppShell();
             }
             else
             {

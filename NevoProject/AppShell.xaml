@@ -4,13 +4,58 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:NevoProject"
-    Title="NevoProject">
+    xmlns:viewModels="clr-namespace:NevoProject.ViewModels"
+    xmlns:views="clr-namespace:NevoProject.Views"
+    Title="NevoProject"
+    x:DataType="viewModels:AppShellViewModel">
 
-    <!--<ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />-->
-    
+    <!--  Main menu  -->
+    <Shell.TitleView>
+        <HorizontalStackLayout>
+            <!--  Home Option  -->
+            <Button
+                Margin="0,5,5,5"
+                BackgroundColor="Wheat"
+                Command="{Binding NavigateToHomePageCommand}"
+                FontFamily="MyMaterialIcons"
+                FontSize="24"
+                HorizontalOptions="Start"
+                Text="{Binding HomeIcon}"
+                TextColor="Black" />
+            <!--  Account Option  -->
+            <Button
+                Margin="5"
+                BackgroundColor="Wheat"
+                Command="{Binding NavigateToAccountPageCommand}"
+                FontFamily="MyMaterialIcons"
+                FontSize="24"
+                HorizontalOptions="Start"
+                Text="{Binding AccountIcon}"
+                TextColor="Black" />
+            <!--  IsAdmin Option  -->
+            <Button
+                Margin="5"
+                BackgroundColor="Wheat"
+                Command="{Binding NavigateToAdminPageCommand}"
+                FontFamily="MyMaterialIcons"
+                FontSize="24"
+                HorizontalOptions="Start"
+                IsVisible="{Binding IsAdmin}"
+                Text="{Binding AdminIcon}"
+                TextColor="Black" />
+            <!--  Logout Option  -->
+            <Button
+                Margin="5"
+                BackgroundColor="Wheat"
+                Command="{Binding LogoutCommand}"
+                FontFamily="MyMaterialIcons"
+                FontSize="24"
+                HorizontalOptions="Start"
+                Text="{Binding ExitIcon}"
+                TextColor="Black" />
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+
     <FlyoutItem Title="Home">
         <FlyoutItem.Icon>
             <FontImageSource
@@ -21,7 +66,7 @@
         </FlyoutItem.Icon>
         <ShellContent
             Title="Home"
-            ContentTemplate="{DataTemplate local:MainPage}"
+            ContentTemplate="{DataTemplate views:MainPage}"
             Route="MainPage"/>
     </FlyoutItem>
     <FlyoutItem Title="Page 1">

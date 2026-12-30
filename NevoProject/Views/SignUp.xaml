@@ -112,7 +112,7 @@
                         FontSize="18"
                         Keyboard="Telephone"
                         Placeholder="Mobile"
-                        Text="{Binding Mobile}"
+                        Text="{Binding UserMobile}"
                         TextColor="Wheat" />
                 </Border>
 
